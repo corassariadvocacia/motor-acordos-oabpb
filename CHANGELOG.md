@@ -1,0 +1,97 @@
+# Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
+
+## 1.12.0 — 28/11/2026 — Protheus por gatilho; Cadastro pelo leitor da ponte (L-105)
+- Decisão do titular (28/11/2026, questionário). O leitor determinístico `hub_ler_cadastro` (ponte-oab, `edge_hub/leitores.py` 1.0.0) lê a Posição Financeira do Cadastro da Advocacia (títulos em aberto, todos os anos, com saldo, correção, multa e juros) em 9 a 14 s e reproduziu os valores já conferidos de Ditcoz 90001, Wazviwma 90004, Iwwi Ptiezi 90002 e Cuipa 90003. Antes: Cadastro 33 s + Protheus 194 s.
+- `gatilhosProtheus(cruzamento, execucoes)` e, em `conferirCruzamento`, para casos a partir de 28/11/2026: o Protheus só é exigido com gatilho — Cadastro sem `leitura: 'script'` (leitura manual), `cadastro.avisos` não vazio, `cadastro.tipos` com título que não é anuidade (renegociação, taxa), título com `quebra: true` ou `cruzamento.gatilho_protheus` (divergência com a CDA, bloqueio judicial, pagamento alegado, número do título). Sem gatilho e sem Protheus, `cruzamento.protheus_dispensado.motivo`. Gatilho sem Protheus gera a pendência `protheus_exigido`. `cruzamento.cadastro.gatilho_siga` também aciona o SIGA.
+- Teste C28. Lição L-105.
+
+## 1.11.0 — 28/11/2026 — SIGA por gatilho e Gerador obrigatório (L-104)
+- Decisão do titular (28/11/2026, questionário), com base em medição: rodada real cronometrada (P-20261128-002: Protheus 194 s, PJe 151 s, pré-voo 92 s, SIGA 40 s, total 616 s) e revisão de 9 casos (o SIGA não mudou proposta nem petição; trouxe dado desatualizado no Ntamaitma 9000; fora do ar, travou a minuta da Pikzuoti 90006; o acordo ACO-00188 do Wazviwma 90004 só aparecia no Gerador).
+- `conferirCruzamento(cruzamento, data, execucoes)`: para casos a partir de 28/11/2026, exige Cadastro, Protheus e **Gerador** (com `acordos_vigentes`, `[]` se nenhum; acordo vigente gera a pendência `acordo_ja_formalizado`). O **SIGA** só é exigido com gatilho: título com `quebra: true` ou `cruzamento.protheus.gatilho_siga` (dúvida de composição/renegociação); sem gatilho, `cruzamento.siga_dispensado.motivo`. Casos anteriores seguem a regra das três fontes (L-057).
+- Teste C27. Lição L-104.
+
+## 1.10.4 — 28/11/2026 — pontes renomeadas
+- Ordem do titular (28/11/2026): no PC ThiagoCorassari a ponte da OAB/PB passa a se chamar `ponte-oab` (antes `edge-hub-oabpb`) e a ponte geral, `ponte-corassari` (antes `edge-hub-thiagocorassari`). A do DESK-JUR04 segue `edge-hub-desk-jur04`. Só nomes na skill, em `fontes.md`, no README e no manifesto; sem mudança de cálculo nem de texto da minuta. Registros históricos (dados, lições, simulações) mantêm o nome da época.
+
+## 1.10.3 — 27/11/2026 — ponte estabilizada (SIGA de volta, Protheus pelo Cofre, trava de login)
+- Sem mudança de cálculo nem de texto da minuta. Só a skill (pré-voo) e `references/fontes.md`.
+- Pré-voo: Protheus entra pelo Cofre (não é mais gate do titular); o único gate é o QR do WhatsApp, pedido só depois de o WhatsApp terminar de carregar; 2FA do PJe já preenchido → `hub_sessao` antes de chamar o titular; novo item 4-A para `LOGIN_TRAVADO` (não repetir; `hub_rearmar_login` só com autorização expressa do titular, depois de corrigir a causa, e UMA tentativa).
+- `fontes.md`: SIGA voltou (27/11/2026); reCAPTCHA invisível com "domínio inválido" não é captcha; login do SIGA com aba à frente e token gerado pela função do site; aba oculta derruba o login; Protheus confirma "Parâmetros Iniciais" por clique no OK; flags do Edge contra hibernação; TOTP do PJe aceito com atraso; varredura do WhatsApp sem marcar como lido; manutenção da ponte (recarga do servidor sem derrubar o Edge).
+- 1.10.2 (DESK-JUR04) só tinha o manifesto atualizado; VERSAO do motor ficara em 1.10.1. Alinhados em 1.10.3.
+- Lições L-099 a L-102.
+
+## 1.10.1 — 27/11/2026 — PJe sempre autenticado
+- Ordem do titular (27/11/2026 11h20): o PJe é acessado SEMPRE pela sessão autenticada (`pje-trf5-1g`). O pré-voo faz `hub_login` antes de qualquer consulta, e a localização de execuções usa a pesquisa de processos da sessão autenticada (nome da parte e número). O MNI segue como via de download dos autos, sem ciência; processo que o MNI recusar é confirmado na sessão autenticada. SKILL.md, passo 2 do pré-voo, e `fontes.md`, seção PJe. Sem mudança de cálculo.
+
+## 1.10.0 — 27/11/2026 (regras 1.6.0) — 50% de desconto na correção no cartão e no boleto único (L-095)
+- Regra do titular (27/11/2026, 11h07): para incentivar o cartão e o boleto único (à vista, com PIX), além de 100% de desconto em juros e multa, **50% de desconto na correção**. Vale na quebra e no REFIS. Nos boletos parcelados (4x e 6x no REFIS; 6x na quebra) a correção continua inteira.
+- `regras.json`: campo `desconto_correcao: 0.5` em `refis_100` (boleto e cartão), `quebra_boleto_vista` e `quebra_cartao`; `correcao_monetaria.desconto_avista = 0.5`.
+- `validarRegras()`: `desconto_correcao` só entre 0 e 1, exclusive (a correção nunca sai inteira — L-094 segue valendo para `dispensa_correcao`), só onde há 100% de desconto em juros e multa, e igual no cartão e no boleto à vista do mesmo regime (L-088).
+- `totalComDesconto(s, desconto, descontoCorrecao)`: total = principal + (1 − dc) × correção + (1 − desconto) × (juros + multa); no título reagrupado, principal_original + (1 − dc) × (correcao_original + correção do portal). Recusa desconto na correção fora dos 100%.
+- Texto: "sem juros e multa e com 50% de desconto na correção" no cartão e na vantagem do cartão; "100% de desconto em juros e multa e 50% de desconto na correção" na minuta antiga.
+- Testes: 57 (C26 novo; valores do C084, M5669, WA-90001 e C-90007 atualizados — o M5669 e o termo do C084 passam a divergir da regra). Minutas de referência em `docs/*-L095*.txt`. 16 mutantes (`test/mutantes-1.10.0.sh`), todos mortos; os 14 da 1.8.0 seguem mortos; `mutantes-1.9.0.sh` fica como histórico (substituído).
+- Lição L-095.
+
+## 1.9.0 — 27/11/2026 (regras 1.5.0) — a correção nunca é dispensada (L-094)
+- Regra do titular (27/11/2026): no cartão e no boleto único (à vista, com PIX) saem **juros e multa**; a correção (IPCA) é mantida. Vale na quebra e no REFIS. `regras.json` sem nenhum `dispensa_correcao`; `validarRegras()` recusa a chave em qualquer opção ou faixa; `totalComDesconto()` recusa a dispensa.
+- Títulos reagrupados (principal com encargos capitalizados): com 100% de desconto a base passa a ser `principal_original + correcao_original + correcao do portal`. Campo novo `correcao_original` (IPCA das anuidades originais até o reagrupamento, do memorial da CDA ou do SIGA), validado em `validarTitulo()`; sem ele, pendência `correcao_original_ausente` (a minuta não fica pronta; não se estima).
+- Texto: "sem juros e multa" no cartão e na vantagem do cartão sobre o parcelado.
+- Testes: 56 (C25 novo; C16, C18–C21, C23 e os de motor/sistema atualizados). Minutas de referência regeradas em `docs/MINUTA-PROPOSTA-C-90007-L094.txt` e `docs/MINUTA-PROPOSTA-C-90007-sem-RE-L094-teste.txt` (esta com `correcao_original` 0 sintético, só para teste; a fixture real fica travada pela pendência). As de L-088 ficam como histórico. 9 mutantes novos (`test/mutantes-1.9.0.sh`), todos mortos; os 14 da 1.8.0 seguem mortos.
+- Lição L-094.
+
+## 1.8.4 — 25/11/2026 — boleto à vista no valor do cartão (L-088)
+- Regra do titular (25/11/2026 18h08): o boleto único, com opção de PIX, é pagamento à vista e sai SEMPRE no valor do cartão. Na quebra, nova opção `quebra_boleto_vista` (100% de desconto em juros e multa, sem correção); `quebra_boleto` passa a ser só o parcelado (em até 6x, com encargos).
+- `validarRegras()` recusa boleto à vista da quebra fora do valor do cartão e boleto parcelado com dispensa de correção. `minutaDireta()` lista o boleto à vista antes do parcelado, com honorários e custas no mesmo vencimento, compara a vantagem do cartão com o boleto parcelado e recusa à vista com valor diferente do cartão. Totais da minuta antiga identificam "boleto à vista" e "boleto em até Nx".
+- Testes atualizados (55, todos verdes) e 3 mutantes novos (boleto à vista com encargos; regra sem dispensa; parcelado com dispensa), todos mortos. Minutas de referência do C-90007 regeradas em `docs/*-L088.txt` (as anteriores ficam como histórico).
+- Lições L-088 (regra), L-089 (Gerador: honorários não se recalculam ao editar o principal) e L-090 (Gerador 1.0.15/1.0.16: CPF com zero à esquerda e extenso "três").
+- REFIS (titular, 25/11/2026 19h14): a regra vale também no REFIS — `refis_100` boleto à vista com dispensa de correção, no valor do cartão; o boleto em até 4x e em até 6x seguem com 90% e 80% de desconto e correção. As propostas históricas M5669 e C084 continuam nos testes como evidência da aritmética anterior (M5669 hoje diverge da regra; o termo do C084, de R$ 7.129,95, confere com o boleto à vista e com o cartão). Mutante novo (REFIS sem a dispensa), morto.
+
+## 1.8.3 — 25/11/2026
+- L-087: "à vista" depois de pergunta sobre PIX é boleto único (com PIX); ler o contexto antes de pedir esclarecimento (SKILL.md, passo 1; regras.md).
+- L-086: caso Bivizawh — baixa das RE 2018 no 1Doc depois do aceite, do termo assinado e do pagamento dos dois primeiros boletos.
+
+## 1.8.2 — 25/11/2026 (regras 1.4.0) — pedido de boleto/link no 1Doc como Urgente
+- Todo pedido de boleto ou link de pagamento ao Financeiro pelo 1Doc vai marcado como Urgente (titular, 25/11/2026 15h43; L-085). `fontes.md` traz o passo a passo do memorando (setor OABPB-FIN, cópia OABPB-TES-ATEND, corpo e assinatura, envio e conferência) e `regras.md` separa a marca de prioridade do 1Doc da proibição de "urgente" no texto das mensagens.
+
+## 1.8.1 — 25/11/2026 (regras 1.4.0) — formatação própria do WhatsApp
+- `validarMensagem()` recusa Markdown que o WhatsApp mostra cru (`**`, `##`, links `[]()`, tabelas com `|`, blocos de código) e negrito desbalanceado; mensagem de acordo detalhada, com *negrito*, _itálico_ e listas com • (titular, 25/11/2026; L-082). Teste C24; 2 mutantes novos (14 no total), todos mortos.
+- Lições L-083 e L-084 (caso 90008: execução que segue só por custas e honorários após parcelamento administrativo).
+
+## 1.8.0 — 25/11/2026 (regras 1.4.0) — custas e honorários fora do parcelamento; conciliação e localização
+- **Custas e honorários fora do parcelamento** (titular, 25/11/2026): `regras.custas_honorarios.cobranca = 'separada'` (boleto separado ou link de cartão separado, com o vencimento da 1ª parcela). Em `minutaDireta()` cada opção traz "Total para quitar", a linha das anuidades com as parcelas (só anuidades) e a linha dos honorários e custas apartados. `validarRegras()` e a minuta recusam outra forma (L-074, teste C22).
+- **Localização de todas as execuções**: `conferirLocalizacao()` exige `cruzamento.varredura` (≥ 2 fontes) e `cruzamento.execucoes_localizadas`; execução achada e não analisada trava (L-075).
+- **Conciliação do acordo anterior com os autos** em `triarExecucoes(execucoes, data, regras)`: `pje.pagamentos_autos` obrigatório quando há quebra; título com comprovante nos autos sai da proposta e vai ao Financeiro; título que só a petição da OAB/PB dá como pago trava para o titular; pagamento sem título trava; `pje.saldo_peticionado` confrontado com o apurado (tolerância 3%) (L-076, L-078, L-080).
+- **Acordo em curso em execução extinta** (`pje.acordo_em_curso`): aviso próprio, sem pedido de baixa ao Financeiro (L-079).
+- Regras da conciliação vigentes para casos a partir de 25/11/2026; casos anteriores inalterados. Caso real `dados/proposta-PIKZUOTI-90006.json` (teste C23). Minutas-ouro C-90007 e WA-90001 regeneradas no novo formato.
+- Skill: passo 1-A (localizar execuções), Protheus como fonte não conclusiva para acordos antigos, conciliação no passo 5, regra das custas e honorários; `fontes.md` com Posição de Cliente/FCR por shadowRoot, Drive e OCR em `C:\dev\tmp`. Lições L-074 a L-081.
+- Comprovante menor que o principal do título vira a pendência `pagamento_parcial_nos_autos` (o título não sai sozinho).
+- 54 testes; 12 mutantes novos (`test/mutantes-1.8.0.sh`), todos mortos.
+
+## 1.7.0 — 25/11/2026 (regras 1.3.0) — plugin para a ponte edge-hub-desk-jur04
+- Skill `atendimento-acordo`: seção "Ponte e pré-voo" com as instâncias `edge-hub-desk-jur04` (DESK-JUR04) e `edge-hub-oabpb` (ThiagoCorassari), nomes reais das ferramentas, carga por ToolSearch e quadro de sessões (WhatsApp, Cadastro, SIGA, Protheus, PJe/MNI, 1Doc) antes do caso; a ponte geral do titular fica proibida para o atendimento.
+- Trava de somente leitura retirada (decisão do titular de 24/11/2026): ato só com autorização expressa no chat, ato a ato, `confirmar=true`, texto idêntico ao aprovado e conferência do ack.
+- `fontes.md`: sessão e envio no WhatsApp, endereço do Protheus no DESK-JUR04, PJe por `hub_login` + MNI, 1Doc por `hub_login`, Gerador de Acordos, e diagnóstico do SIGA fora do ar (também da rede interna 10.10.21.x em 25/11/2026).
+- Motor e regras inalterados (52 testes).
+
+## 1.6.0 — 23/11/2026 (regras 1.3.0) — plugin atendimento-acordos-oabpb
+- Plugin do Cowork `atendimento-acordos-oabpb` com a skill `atendimento-acordo` (roteiro somente leitura, regras, navegação das fontes pela ponte edge-hub, formato do caso) e o motor embutido; montagem por `scripts/montar-plugin.sh` e validação por `scripts/validar-plugin.mjs`.
+- Cruzamento obrigatório: `conferirCruzamento()` exige SIGA, Cadastro da Advocacia e Protheus lidos no dia, com resumo; sem eles a proposta não fica pronta (L-057, teste C20). O PJe continua exigido por execução.
+- Cada opção da minuta diz "Total para quitar" (o advogado leu o total do cartão como a dívida, L-052).
+- Bloqueio em curso: a minuta pede o desbloqueio depois do pagamento e não fala mais em abatimento; conversão em renda não é o padrão e o bloqueio alegado só vale com extrato nos autos (L-054).
+- `scripts/conferir-envio.mjs` compara o texto enviado pela equipe com a minuta vigente e aponta valores e blocos divergentes (L-055, L-056, teste C21).
+- Cruzamento das quatro fontes registrado nos casos WA-90001 e C-90007; lições L-052 a L-057; CPF de teste trocado por número sintético de exemplo.
+- 52 testes; 72 mutantes; gates G26 a G28.
+
+## 1.5.0 — 23/11/2026 (regras 1.3.0)
+- Autos do PJe obrigatórios em todo caso (ordem do titular de 23/11/2026, 13h35): `triarExecucoes()` recusa minuta sem número do processo e sem leitura dos autos no dia (L-037).
+- Execução extinta por sentença sai da proposta; título que restou aberto no Protheus gera aviso ao Financeiro (L-038).
+- Resíduo após bloqueio judicial só é cobrado depois de lida a repartição do bloqueio; a parte repassada aos procuradores (honorários) nunca é cobrada (L-041).
+- Localização de execução pelos memorandos de identificação de depósitos da contabilidade no 1Doc (L-039).
+- Proposta direta (`minutaDireta()`): o que é devido e sua composição, cartão como opção 1 com a economia e o pedido de extinção, boleto como opção 2, parcelas exatas e fecho pedindo a escolha em uma palavra (L-040).
+- 48 testes; 58 mutantes, todos mortos; 24 gates.
+
+## 1.4.0 — 23/11/2026 (regras 1.3.0)
+- Padrão de proposta por execução, boleto e cartão (no cartão sem juros, multa e IPCA), honorários de 10%, anuidades fora de execução excluídas; lições L-028 a L-036.
+
+## 1.3.0 — 19/11/2026
+- Cruzamento obrigatório de Protheus, SIGA, Cadastro da Advocacia, PJe e conversa; conferência de encerramento; casos WA-90001 e C084.

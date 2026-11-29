@@ -1,0 +1,132 @@
+{
+  "versao": "1.6.0",
+  "vigencia": "2026-11-27",
+  "nota": "Fonte unica das regras de negociacao. Mudar regra = mudar este arquivo + teste + registro em dados/licoes.jsonl. Status: OWNER = dita pelo titular; OBSERVADA = medida em caso real, ainda nao confirmada; PENDENTE = aguarda decisao.",
+  "refis": {
+    "status": "OWNER",
+    "evidencia": "Proposta real enviada pela equipe em 10/11/2026 (conversa C084) e baixa do Memorando 5.669/2026 no Protheus; titular, 19/11/2026: cartao em ate 18x desde que a bandeira comporte",
+    "faixas": [
+      {
+        "id": "refis_100",
+        "desconto_juros_multa": 1.0,
+        "meios": [
+          {
+            "meio": "boleto",
+            "max_parcelas": 1,
+            "evidencia": "Titular, 25/11/2026 19h14 (L-088): a regra do boleto a vista no valor do cartao vale tambem para o REFIS; Titular, 27/11/2026 (L-094): no cartao e no boleto unico (a vista, com PIX) saem juros e multa; a correcao (IPCA) e mantida; Titular, 27/11/2026 11h07 (L-095): para incentivar o cartao e o boleto unico (a vista, com PIX), alem de 100% de desconto em juros e multa, 50% de desconto na correcao (IPCA)",
+            "desconto_correcao": 0.5
+          },
+          {
+            "meio": "cartao",
+            "max_parcelas": 18,
+            "condicao": "se a bandeira do cartao comportar o parcelamento",
+            "evidencia": "Titular, 27/11/2026 (L-094): no cartao e no boleto unico (a vista, com PIX) saem juros e multa; a correcao (IPCA) e mantida; Titular, 27/11/2026 11h07 (L-095): para incentivar o cartao e o boleto unico (a vista, com PIX), alem de 100% de desconto em juros e multa, 50% de desconto na correcao (IPCA)",
+            "desconto_correcao": 0.5
+          }
+        ]
+      },
+      {
+        "id": "refis_90",
+        "desconto_juros_multa": 0.9,
+        "meios": [
+          {
+            "meio": "boleto",
+            "max_parcelas": 4
+          }
+        ]
+      },
+      {
+        "id": "refis_80",
+        "desconto_juros_multa": 0.8,
+        "meios": [
+          {
+            "meio": "boleto",
+            "max_parcelas": 6
+          }
+        ]
+      }
+    ]
+  },
+  "quebra": {
+    "status": "OWNER",
+    "evidencia": "Titular, 18/11/2026 (limites) e 19/11/2026 (alcance): a quebra impede o REFIS exclusivamente quanto as parcelas da quebra; titular, 23/11/2026: no cartao podem sair multa, juros e IPCA (sem depender de autorizacao); titular, 27/11/2026: a correcao (IPCA) e mantida tambem no cartao e no boleto unico; titular, 27/11/2026 11h07 (L-095): no cartao e no boleto unico sai tambem 50% da correcao",
+    "opcoes": [
+      {
+        "id": "quebra_boleto_vista",
+        "meio": "boleto",
+        "max_parcelas": 1,
+        "desconto_juros_multa": 1.0,
+        "evidencia": "Titular, 25/11/2026 18h08 (L-088): o boleto unico, com opcao de PIX, e SEMPRE no valor do cartao de credito (considera-se a vista); Titular, 27/11/2026 (L-094): no cartao e no boleto unico (a vista, com PIX) saem juros e multa; a correcao (IPCA) e mantida; Titular, 27/11/2026 11h07 (L-095): para incentivar o cartao e o boleto unico (a vista, com PIX), alem de 100% de desconto em juros e multa, 50% de desconto na correcao (IPCA)",
+        "desconto_correcao": 0.5
+      },
+      {
+        "id": "quebra_boleto",
+        "meio": "boleto",
+        "max_parcelas": 6,
+        "desconto_juros_multa": 0.0
+      },
+      {
+        "id": "quebra_cartao",
+        "meio": "cartao",
+        "max_parcelas": 12,
+        "desconto_juros_multa": 1.0,
+        "depende_de_autorizacao": false,
+        "evidencia": "Titular, 27/11/2026 (L-094): no cartao e no boleto unico (a vista, com PIX) saem juros e multa; a correcao (IPCA) e mantida; Titular, 27/11/2026 11h07 (L-095): para incentivar o cartao e o boleto unico (a vista, com PIX), alem de 100% de desconto em juros e multa, 50% de desconto na correcao (IPCA)",
+        "desconto_correcao": 0.5
+      }
+    ]
+  },
+  "custas_honorarios": {
+    "status": "OWNER",
+    "evidencia": "Titular, 19/11/2026: 10% sobre o valor negociado; custas = valor exato pago pela OAB na distribuicao da execucao; titular, 23/11/2026: honorarios de 10% do valor acordado; titular, 25/11/2026: custas e honorarios nao fazem parte do parcelamento — boleto separado ou link de cartao separado, com o vencimento da 1a parcela",
+    "honorarios_pct": 0.1,
+    "custas": "valor_exato_pago_na_distribuicao",
+    "cobranca": "separada",
+    "forma": {
+      "boleto": "boleto separado",
+      "cartao": "link de cartao separado"
+    },
+    "vencimento": "data_da_1a_parcela"
+  },
+  "alertas": {
+    "anos_indicio_prescricao": 5,
+    "exercicio_corrente": 2026,
+    "prescricao": {
+      "status": "OWNER",
+      "evidencia": "Titular, 19/11/2026: havendo execucao, nao se fala em prescricao; a decisao e do juiz",
+      "so_fora_de_execucao": true
+    }
+  },
+  "contencao": {
+    "max_consultas_por_rodada": 20,
+    "aviso_lote_acima_de": 10,
+    "falhas_seguidas_para_parar": 3,
+    "pausa_entre_consultas_s": 2,
+    "validade_do_diagnostico_h": 24
+  },
+  "correcao_monetaria": {
+    "status": "OWNER",
+    "evidencia": "Titular, 19/11/2026: a correcao (IPCA) nao deve ser dispensada; titular, 23/11/2026: no cartao podem sair multa, juros e IPCA; titular, 27/11/2026 (L-094): a correcao e mantida tambem no cartao e no boleto unico — so juros e multa saem; titular, 27/11/2026 11h07 (L-095): no cartao e no boleto unico, 50% de desconto na correcao; nunca 100%; nos parcelados a correcao fica inteira",
+    "dispensa": false,
+    "reagrupamento": "titulo com encargos no principal (principal_original < principal): base do cartao e do boleto unico = principal_original + (1 - desconto_correcao) x (correcao_original + correcao do portal); sem correcao_original a proposta fica com pendencia",
+    "desconto_avista": 0.5
+  },
+  "residuo_bloqueio_judicial": {
+    "status": "OWNER",
+    "evidencia": "Titular, 19/11/2026: residuo de anuidades depois de bloqueio judicial pode ser considerado REFIS ou negociacao normal",
+    "regime": "refis"
+  },
+  "proposta": {
+    "status": "OWNER",
+    "evidencia": "Titular, 23/11/2026: uma proposta por execucao; anuidades fora de execucao nao entram na proposta; opcoes de boleto e cartao",
+    "so_titulos_em_execucao": true
+  },
+  "conciliacao": {
+    "status": "OWNER",
+    "evidencia": "Caso Pikzuoti (90006), 25/11/2026: Protheus com parcela 01 e TXA do acordo de 2019 em aberto, pagas em cartao conforme comprovantes juntados aos autos; peticao de saldo de 29/10/2026 com valor acima do apurado. Titular, 25/11/2026: aprimorar o fluxo de analise e cruzamento",
+    "vigencia": "2026-11-25",
+    "tolerancia_saldo_peticionado": 0.03,
+    "exige_localizacao_de_execucoes": true,
+    "exige_pagamentos_autos_na_quebra": true
+  }
+}
