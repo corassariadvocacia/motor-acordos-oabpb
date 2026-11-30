@@ -3,7 +3,7 @@ name: central-analise
 description: Roteiro único da Central de Análise da OAB/PB — processa os pedidos das estagiárias (planilha "Central de Análise - Registro") e grava minuta, cruzamento, caso.json e opcoes.json para conferência do Procurador. Use quando o vigia local ou a tarefa agendada de cada hora mandarem processar os pedidos da Central, ou quando o Procurador pedir para rodar a Central à mão.
 ---
 
-# Central de Análise — roteiro único (1.0.4, 30/11/2026)
+# Central de Análise — roteiro único (1.0.5, 30/11/2026)
 
 Fonte única do roteiro (decisão do titular, 29/11/2026): o vigia local (`C:\dev\central-analise-vigia\prompt.txt`) e a tarefa agendada de cada hora só apontam para este arquivo. Ajuste aqui; não copie o roteiro para outro lugar.
 
@@ -12,7 +12,7 @@ Fonte única do roteiro (decisão do titular, 29/11/2026): o vigia local (`C:\de
 | Variante | Quem chama | sessao (col. P) | conta em Eventos | pedido prioritário | sentinela do Cadastro |
 |---|---|---|---|---|---|
 | vigia | vigia local, ~1 min após o pedido | vigia | claude-vigia | linha "Pedido a tratar primeiro" | linha "SENTINELA DO CADASTRO" |
-| tarefa | tarefa agendada de cada hora | tarefa | claude | id no routine-fire-payload, se houver | não há — trate como SENTINELA_OK |
+| tarefa | (desde 30/11/2026 a tarefa de cada hora NÃO analisa: só vigia a fila e religa a rotina local) | — | — | — | — |
 | manual | o Procurador, numa conversa | manual | claude | o id que ele indicar | não há — trate como SENTINELA_OK |
 
 ## Roteiro
@@ -55,7 +55,7 @@ G. Grave na pasta do pedido (criar arquivo pelo conector Google Drive, pasta pai
 H. Atualize a linha: estado PRONTO com etapa 5; ou SEM_PROPOSTA com etapa 4; ou ERRO. Sempre atualizado_em, resumo (até 300 caracteres, linguagem simples, para a estagiária: o que saiu e o que ela faz agora; em SEM_PROPOSTA diga por que não há proposta e que ela deve falar com o Procurador antes de responder ao advogado), minuta_id e cruzamento_id (ids devolvidos ao criar os arquivos), decisoes_procurador (pontos que só o Procurador decide, ou vazio). Nunca escreva na coluna U (aceite). Acrescente uma linha em Eventos: quando, a conta da variante, id do pedido, analise_concluida | analise_sem_proposta | analise_parada | analise_erro, detalhe curto.
 I. Se algo falhar no meio de um pedido, nunca o deixe em EM_ANALISE: grave AGUARDANDO_SISTEMA (falha de sistema) ou ERRO (falha que impede concluir e precisa do Procurador), com resumo claro e tentativas somado.
 J. Se os conectores Google Sheets ou Google Drive não estiverem disponíveis nesta sessão, não faça nada nos sistemas: termine com "SEM_CONECTOR_GOOGLE".
-K. CRONÔMETRO (obrigatório; 1.0.2 — sem comando que peça aprovação). Antes e depois de cada etapa, leia a hora com um destes comandos, que estão liberados: PowerShell `Get-Date -Format HH:mm:ss` ou Bash `date +%H:%M:%S` (na variante tarefa, o terminal do computador). Anote cada marca na hora, numa lista sua, e regrave o arquivo C:\dev\central-analise-vigia\data\tempos-<id>.txt inteiro com a ferramenta Write a cada marca (linhas 'etapa inicio|fim HH:MM:SS'). Nunca use Add-Content nem outro comando de escrita no terminal. Etapas: partida, pre_voo, cadastro, siga, protheus, gerador, pje_listagem, pje_download, pje_ocr (com nº de páginas), motor, drive. Etapa dispensada: as duas marcas no mesmo instante, com o motivo (0s). Segundos = fim − início, calculados, nunca estimados. Grave em cruzamento.md a seção "## Tempos da rodada" (tabela etapa | início | fim | segundos | chamadas de ferramenta) e em Eventos a linha 'tempos' ("partida=HH:MM:SS; pre_voo=Ns; cadastro=Ns; siga=Ns; protheus=Ns; gerador=Ns; pje_listagem=Ns; pje_download=Ns; pje_ocr=Ns (P págs); motor=Ns; drive=Ns; total=Ns"). Marca que faltar por falha: 'sem marca (falha do cronômetro)' e registro em decisoes_procurador — nunca "não medido" nem valor estimado. Pedido parado no meio: grave os tempos das etapas feitas.
+K. CRONÔMETRO (1.0.5, 30/11/2026): os tempos são medidos AUTOMATICAMENTE pelo vigia, pelos horários reais de cada chamada de ferramenta; ele acrescenta sozinho a seção "## Tempos da rodada (medidos pelo vigia)" ao cruzamento.md depois que você termina. Você NÃO marca horário, NÃO grava arquivo de tempos, NÃO escreve a seção de tempos nem a linha 'tempos' em Eventos. Nunca escreva "não medido" nem estime tempo.
 
 
 Termine com uma linha: quantos pedidos ficaram PRONTO, SEM_PROPOSTA, AGUARDANDO_SISTEMA e ERRO, e os ids.
