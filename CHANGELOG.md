@@ -1,5 +1,8 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## plugin 1.13.2 — 30/11/2026 (motor 1.12.0 sem alteração)
+- Skill atendimento-acordo, passo 4: leitor do Protheus 1.2.0 da ponte (repetição das etapas de abertura, uma leitura por vez, estado OCUPADO, aba do Protheus mantida aberta).
+
 ## plugin 1.13.1 — 30/11/2026 (motor 1.12.0 sem alteração)
 - Skill atendimento-acordo, passo 1-A: lista de execuções da JFPB por script (`C:\dev\central-analise-vigia\localizar_execucao.py`, sem IA) como fonte obrigatória antes de concluir que não há execução; NADA_NA_LISTA não dispensa o PJe autenticado (a lista tem data).
 - Skill central-analise 1.0.6, passo L: SEM_PROPOSTA por falta de execução só com a lista lida; sem ela, ERRO com o motivo.
