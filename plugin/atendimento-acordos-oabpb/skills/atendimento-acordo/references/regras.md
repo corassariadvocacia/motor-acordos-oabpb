@@ -44,7 +44,9 @@ Mensagem **detalhada** e com **formatação própria do WhatsApp** (titular, 25/
 5. **Observações** (custas já ressarcidas; bloqueio em curso com pedido de desbloqueio após o pagamento).
 6. Fecho: responda "cartão" ou "boleto".
 
-Objetivo do texto: objetivo e assertivo, induzindo o cartão com extinção do processo. A equipe às vezes retira o bloco Observações (L-056): o que for indispensável deve constar da própria opção.
+Objetivo do texto: objetivo e assertivo, induzindo o cartão com extinção do processo.
+
+**Petição depois do acordo (regra do titular, 30/11/2026):** REGRA DO TITULAR (30/11/2026) PARA PETIÇÃO PÓS-ACORDO: (a) acordo pago em CARTÃO DE CRÉDITO, em qualquer número de parcelas, → petição de EXTINÇÃO da execução por satisfação da obrigação (art. 924, II, c/c art. 925 do CPC), nunca suspensão: o parcelamento é com a operadora do cartão e a OAB/PB recebe o crédito; (b) nos demais casos, basta a operadora (ou a estagiária) informar no pedido que foi pago e o que foi pago (boleto único pago → extinção; parcela(s) de boletos pagas → suspensão até a última, art. 922 do CPC; todas pagas → extinção). Não exija comprovante nos autos, baixa no Cadastro, no Protheus ou no Gerador, nem a 'comprovação' da cláusula 3 do termo: a informação da operadora é o fato que sustenta a petição e vai citada na peça como pagamento informado pela Tesouraria/Assessoria. O próprio pedido de petição para acordo no cartão vale como informação de que o cartão foi cobrado. Sem informação do que foi pago (acordo em boleto, observação vazia), não minute: diga no resumo, em linguagem simples, que a operadora deve informar na observação o que foi pago e abrir o pedido de novo. A equipe às vezes retira o bloco Observações (L-056): o que for indispensável deve constar da própria opção.
 
 ## Conciliação e localização (regras 1.4.0, vigentes desde 25/11/2026)
 - Toda execução do advogado é localizada (varredura em ao menos duas fontes) e lida no PJe; a que não for analisada trava a minuta.

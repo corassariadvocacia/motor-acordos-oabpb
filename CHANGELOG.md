@@ -1,5 +1,8 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## plugin 1.13.4 — 30/11/2026 (motor 1.12.0 sem alteração)
+- Regra do titular: acordo no cartão (qualquer nº de parcelas) → petição de extinção; demais casos: a informação da operadora sobre o que foi pago basta para gerar a petição (central-analise 1.0.7, passo F; regras.md).
+
 ## plugin 1.13.3 — 30/11/2026 (motor 1.12.0 sem alteração)
 - Skill atendimento-acordo, passo 2: leitor do Cadastro 1.2.0 (espera o recálculo de encargos do portal; etapa `encargos`).
 
