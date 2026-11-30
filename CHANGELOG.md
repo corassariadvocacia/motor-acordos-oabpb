@@ -1,5 +1,9 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## motor 1.13.0 e plugin 1.13.5 — 30/11/2026
+- scripts/proposta-administrativa.mjs: proposta das dívidas NÃO executadas para solicitante da Tesouraria (Italane), mesmos descontos do motor, sem honorários nem custas; 3 testes novos (test/administrativa.test.mjs, incluído em verificar.mjs: 62 testes).
+- central-analise 1.0.8 e regras.md: regra da Tesouraria.
+
 ## plugin 1.13.4 — 30/11/2026 (motor 1.12.0 sem alteração)
 - Regra do titular: acordo no cartão (qualquer nº de parcelas) → petição de extinção; demais casos: a informação da operadora sobre o que foi pago basta para gerar a petição (central-analise 1.0.7, passo F; regras.md).
 

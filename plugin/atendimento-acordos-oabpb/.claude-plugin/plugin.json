@@ -1,6 +1,6 @@
 {
   "name": "atendimento-acordos-oabpb",
-  "version": "1.13.4",
+  "version": "1.13.5",
   "description": "Atendimento de acordos de anuidades em execução da OAB/PB via WhatsApp, pela ponte edge-hub-desk-jur04 ou ponte-oab: pré-voo das sessões, Cadastro da Advocacia pelo leitor da ponte, Gerador de Acordos e autos do PJe com cache por documento (Protheus e SIGA só por gatilho) e minuta da proposta para conferência do Procurador; skill central-analise com o roteiro único da Central de Análise (vigia e tarefa de cada hora); envio só com autorização expressa, ato a ato.",
   "author": {
     "name": "Thiago Corassari de Lima — Procuradoria da OAB/PB"

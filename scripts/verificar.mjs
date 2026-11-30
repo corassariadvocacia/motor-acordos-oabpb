@@ -15,7 +15,7 @@ const falhar = (m) => { console.log(`FALHOU: ${m}`); process.exit(1); };
 const alvo = process.argv[2];
 
 if (alvo === 'testes') {
-  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'test/motor.test.mjs', 'test/sistema.test.mjs', 'test/gauntlet.test.mjs'], { cwd: caminho('.'), encoding: 'utf8' });
+  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'test/motor.test.mjs', 'test/sistema.test.mjs', 'test/gauntlet.test.mjs', 'test/administrativa.test.mjs'], { cwd: caminho('.'), encoding: 'utf8' });
   const out = (r.stdout + r.stderr).replace(/\r/g, '');
   const n = (re) => Number((out.match(re) || [])[1] ?? -1);
   // aceita o relatorio TAP e o relatorio padrao das versoes novas do Node
