@@ -59,6 +59,8 @@ O pedido pode citar um processo só; o advogado pode ter outras execuções, inc
 Toda execução achada vai para `cruzamento.execucoes_localizadas` (processo e fontes) e é lida no PJe; o motor trava `execucao_nao_analisada` e `localizacao_ausente`.
 
 ### 2. Cadastro da Advocacia — pelo leitor (L-105, 28/11/2026)
+Leitor 1.2.0 (30/11/2026): espera o portal terminar o recálculo de juros, multa e correção (selos "Na fila", "Recalculando…", "Erro ao atualizar" na coluna Total) e repete uma vez no erro. `TELA_INESPERADA` com etapa `encargos` = o portal não terminou o recálculo: chame o leitor de novo em 1 min antes de ler à mão; nunca use o valor que aparece ao lado do selo (é o valor antigo, sem os encargos do dia).
+
 Na ponte-oab, leia com `hub_ler_cadastro(inscricao)` (uma chamada, 9 a 14 s): situação e TODOS os títulos em aberto com saldo, correção, multa e juros (os mesmos do portal do Protheus), em centavos. Grave em `cruzamento.cadastro` situacao, `leitura: 'script'`, `avisos` e `tipos` (tipo de cada título em aberto). `TELA_INESPERADA`, `NAO_ENCONTRADO` ou `AMBIGUO` → leitura manual pela janela do Cadastro, `leitura: 'manual'`; nunca estime valor. Na ponte sem o leitor (DESK-JUR04), pesquise pelo nome; registre a situação da inscrição (REGULAR, SUSPENSO...). Confira se o número do WhatsApp consta do cadastro (`conferirContato`).
 
 ### 3. SIGA — Financeiro (só por gatilho, desde 28/11/2026, L-104)
