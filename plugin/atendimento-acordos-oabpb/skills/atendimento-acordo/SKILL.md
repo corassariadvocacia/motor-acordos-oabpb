@@ -54,6 +54,7 @@ O pedido pode citar um processo só; o advogado pode ter outras execuções, inc
 - **Protheus**: históricos "ANUIDADES EM EXECUÇÃO, MEMORANDO N/AAAA" e títulos REN/TXA de renegociação;
 - **Drive** (`search_files` com `fullText contains '<NOME>'`): pastas do advogado, CDA e boletos já gerados (o cabeçalho da CDA traz o número do processo);
 - **1Doc**: memorandos de identificação de depósitos (L-039);
+- **Lista de execuções da JFPB** (obrigatória antes de concluir que não há execução; decisão do titular de 30/11/2026): `py -I C:\dev\central-analise-vigia\localizar_execucao.py "<NOME COMPLETO DO CADASTRO>"` — leitura por script, sem IA, da lista nominal mais recente de `MONITORAMENTO-TRIBUNAIS\RELATORIO-EXECUCOES-ANUIDADES`. Grave em `cruzamento.varredura.lista_jfpb` o estado (ACHOU, NADA_NA_LISTA, LISTA_AUSENTE), a `data_lista` e os achados; todo processo achado (exato ou provável) vai ao PJe. A lista tem data: NADA_NA_LISTA não dispensa a pesquisa por nome no PJe autenticado, e o cruzamento diz a data da lista;
 - **PJe**: cada número achado, por MNI.
 Toda execução achada vai para `cruzamento.execucoes_localizadas` (processo e fontes) e é lida no PJe; o motor trava `execucao_nao_analisada` e `localizacao_ausente`.
 

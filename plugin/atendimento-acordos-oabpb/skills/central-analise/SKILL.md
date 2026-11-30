@@ -3,7 +3,7 @@ name: central-analise
 description: Roteiro único da Central de Análise da OAB/PB — processa os pedidos das estagiárias (planilha "Central de Análise - Registro") e grava minuta, cruzamento, caso.json e opcoes.json para conferência do Procurador. Use quando o vigia local ou a tarefa agendada de cada hora mandarem processar os pedidos da Central, ou quando o Procurador pedir para rodar a Central à mão.
 ---
 
-# Central de Análise — roteiro único (1.0.5, 30/11/2026)
+# Central de Análise — roteiro único (1.0.6, 30/11/2026)
 
 Fonte única do roteiro (decisão do titular, 29/11/2026): o vigia local (`C:\dev\central-analise-vigia\prompt.txt`) e a tarefa agendada de cada hora só apontam para este arquivo. Ajuste aqui; não copie o roteiro para outro lugar.
 
@@ -57,5 +57,7 @@ I. Se algo falhar no meio de um pedido, nunca o deixe em EM_ANALISE: grave AGUAR
 J. Se os conectores Google Sheets ou Google Drive não estiverem disponíveis nesta sessão, não faça nada nos sistemas: termine com "SEM_CONECTOR_GOOGLE".
 K. CRONÔMETRO (1.0.5, 30/11/2026): os tempos são medidos AUTOMATICAMENTE pelo vigia, pelos horários reais de cada chamada de ferramenta; ele acrescenta sozinho a seção "## Tempos da rodada (medidos pelo vigia)" ao cruzamento.md depois que você termina. Você NÃO marca horário, NÃO grava arquivo de tempos, NÃO escreve a seção de tempos nem a linha 'tempos' em Eventos. Nunca escreva "não medido" nem estime tempo.
 
+
+L. SEM EXECUÇÃO (1.0.6, 30/11/2026): antes de gravar SEM_PROPOSTA por falta de execução, rode a lista de execuções da JFPB pelo nome completo do Cadastro (passo 1-A da skill de atendimento: `localizar_execucao.py`) e diga no cruzamento e no resumo de quando é a lista. Sem a lista lida, o estado é ERRO com o motivo, nunca SEM_PROPOSTA.
 
 Termine com uma linha: quantos pedidos ficaram PRONTO, SEM_PROPOSTA, AGUARDANDO_SISTEMA e ERRO, e os ids.

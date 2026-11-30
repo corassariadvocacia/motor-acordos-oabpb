@@ -1,5 +1,10 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## plugin 1.13.1 — 30/11/2026 (motor 1.12.0 sem alteração)
+- Skill atendimento-acordo, passo 1-A: lista de execuções da JFPB por script (`C:\dev\central-analise-vigia\localizar_execucao.py`, sem IA) como fonte obrigatória antes de concluir que não há execução; NADA_NA_LISTA não dispensa o PJe autenticado (a lista tem data).
+- Skill central-analise 1.0.6, passo L: SEM_PROPOSTA por falta de execução só com a lista lida; sem ela, ERRO com o motivo.
+- scripts/validar-plugin.mjs no formato real (plugin sem motor embutido, versão própria, caminho do Windows, aceita CRLF; testa o motor na raiz) e scripts/empacotar-plugin.py (valida a origem, empacota, extrai e valida de novo).
+
 ## 1.12.0 — 28/11/2026 — Protheus por gatilho; Cadastro pelo leitor da ponte (L-105)
 - Decisão do titular (28/11/2026, questionário). O leitor determinístico `hub_ler_cadastro` (ponte-oab, `edge_hub/leitores.py` 1.0.0) lê a Posição Financeira do Cadastro da Advocacia (títulos em aberto, todos os anos, com saldo, correção, multa e juros) em 9 a 14 s e reproduziu os valores já conferidos de Ditcoz 90001, Wazviwma 90004, Iwwi Ptiezi 90002 e Cuipa 90003. Antes: Cadastro 33 s + Protheus 194 s.
 - `gatilhosProtheus(cruzamento, execucoes)` e, em `conferirCruzamento`, para casos a partir de 28/11/2026: o Protheus só é exigido com gatilho — Cadastro sem `leitura: 'script'` (leitura manual), `cadastro.avisos` não vazio, `cadastro.tipos` com título que não é anuidade (renegociação, taxa), título com `quebra: true` ou `cruzamento.gatilho_protheus` (divergência com a CDA, bloqueio judicial, pagamento alegado, número do título). Sem gatilho e sem Protheus, `cruzamento.protheus_dispensado.motivo`. Gatilho sem Protheus gera a pendência `protheus_exigido`. `cruzamento.cadastro.gatilho_siga` também aciona o SIGA.
