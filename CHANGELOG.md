@@ -1,5 +1,11 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## motor 1.13.1 e plugin 1.13.6 — 30/11/2026
+- OCR local das páginas sem texto dos autos (C:\dev\central-analise-vigia\ocr_autos.py ocr, Tesseract por, 300 dpi), rodado sempre depois de hub_pje_autos_texto; idempotente; imagens só na pasta de trabalho do vigia (a rodada do P-20261130-009 tinha parado porque o OCR tentou gravar imagem fora da pasta permitida).
+- Leitura conferida da CDA (ocr_autos.py cda): cada linha (originário + juros + multa + IPCA = total), TOTAL e valor da certidão; aceita arredondamento de até 2 centavos; DIVERGE/ILEGIVEL = pendência. Cabeçalho lido para confirmar a ordem Juros → IPCA.
+- Rateio proporcional da correção original quando o título de quebra cobre só parte das anuidades da CDA (IPCA × principal_original ÷ soma dos originários), sempre sinalizado ao Procurador (decisões do titular, 30/11/2026).
+- motor: texto da pendência correcao_original_ausente aponta o script. central-analise 1.0.9 (passo M), atendimento-acordo e regras.md atualizados. vigia 1.0.6 libera o script. Testes: teste_ocr_autos.py (OCR-AUTOS-OK), verificar.mjs 62.
+
 ## motor 1.13.0 e plugin 1.13.5 — 30/11/2026
 - scripts/proposta-administrativa.mjs: proposta das dívidas NÃO executadas para solicitante da Tesouraria (Ucitiwo), mesmos descontos do motor, sem honorários nem custas; 3 testes novos (test/administrativa.test.mjs, incluído em verificar.mjs: 62 testes).
 - central-analise 1.0.8 e regras.md: regra da Tesouraria.

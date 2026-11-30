@@ -529,7 +529,7 @@ export function triarExecucoes(execucoes, dataCaso, regras = null) {
     }
     // L-094: titulo de reagrupamento (principal com encargos) sem o IPCA das anuidades originais nao tem base para o cartao
     const semCorrOrig = ((e.entrada && e.entrada.titulos) || []).filter((t) => t.principal_original !== undefined && t.principal_original < t.principal && t.correcao_original === undefined);
-    if (semCorrOrig.length) pendencias.push({ tipo: 'correcao_original_ausente', texto: `${rot}: ${semCorrOrig.map((t) => t.id).join(', ')} com encargos no principal e sem correcao_original — informe o IPCA das anuidades originais ate o reagrupamento (memorial da CDA ou SIGA); a correcao nunca e dispensada (L-094)` });
+    if (semCorrOrig.length) pendencias.push({ tipo: 'correcao_original_ausente', texto: `${rot}: ${semCorrOrig.map((t) => t.id).join(', ')} com encargos no principal e sem correcao_original — informe o IPCA das anuidades originais ate o reagrupamento (memorial da CDA ou SIGA; CDA so em imagem: py -I C:\\dev\\central-analise-vigia\\ocr_autos.py cda <pdf> --principal-original <centavos>); a correcao nunca e dispensada (L-094)` });
     if (!((e.entrada && e.entrada.titulos) || []).length) { excluidas.push({ processo: e.processo, exercicios: e.exercicios, motivo: 'todos os titulos em aberto estao pagos conforme os autos' }); return; }
     ativas.push(e);
   });
