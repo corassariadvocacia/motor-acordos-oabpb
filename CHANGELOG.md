@@ -1,6 +1,18 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
-## motor 1.13.1 e plugin 1.13.6 — 30/11/2026
+## plugin 1.14.1 — 01/12/2026 (motor 1.14.0; só o texto de uma pendência mudou)
+- P-20261201-008 (inscrição 4961) parou em ERRO por duas causas: (1) o roteiro mandava rodar a lista JFPB com barra invertida (C:\dev\...), que o terminal Bash apaga; na 2ª tentativa o robô usou barra normal entre aspas, forma não liberada; (2) 54 documentos novos no PJe acima do limite de 50, com confirmar=true vedado à Central.
+- Decisões do titular: (1) o vigia (1.0.8, pre_leitura.py) lê o Cadastro e a lista JFPB antes de chamar o robô e entrega o resultado no prompt; roteiro com barra normal e permissões também nas formas com aspas (teste_permissoes.py: PERMISSOES-OK); (2) ponte pje_cache 1.2.0: hub_pje_autos_texto baixa em lotes de 50 (mais recentes primeiro), estado LOTE com restantes_lote, sem confirmação; (3) acordo vigente no Gerador: ler no PJe só desde a data do termo (desde=AAAA-MM-DD) e concluir SEM_PROPOSTA, sem ERRO.
+- Leitor do Cadastro 1.2.1 devolve o nome do advogado. central-analise 1.1.0 (passo N). Testes: ponte test_pje_cache_lotes (4), motor 69.
+
+## motor 1.14.0, plugin 1.14.0 e ponte (pje_cache) 1.1.0 — 30/11/2026: OCR padrão em todo o pipeline
+- Origem: docs 203837202 e 180242578 da execução 0993702-23.2026.4.05.8201 (Leonardo, 19355) ficaram sem leitura no atendimento, porque o OCR só rodava no vigia da Central.
+- Decisões do titular (questionário, 30/11/2026): trava no motor + OCR automático na ponte; Tesseract com segunda leitura dos números; alcance atendimento + Central + remessa de execuções + Analista 1DOC + regra no cowork-juridico-stack; retroativo nos casos abertos hoje.
+- Ponte: `hub_pje_autos_texto` faz o OCR (Tesseract por, psm4) das páginas sem camada, inclusive de documentos já em cache; valores, datas e números CNJ passam por segunda leitura (psm6, outra renderização) e os que só aparecem numa leitura voltam em `numeros_divergentes`; até 8 páginas por chamada (`EDGE_HUB_OCR_MAX_PAGINAS`), idempotente. Teste `C:\dev\edge-hub\teste_ocr_ponte.py` (OCR-PONTE-OK, com mutante).
+- Motor: `conferirOcr` + bloco `regras.ocr` (vigência 2026-11-30): pendências `ocr_ausente`, `ocr_pendente`, `ocr_numero_nao_conferido`; `test/ocr.test.mjs` (7 testes; verificar.mjs 69) e `test/mutantes-1.14.0.py` (7 mutantes mortos).
+- Roteiros: atendimento-acordo (passo 5), central-analise (passo M), references/caso-json.md e fontes.md.
+
+## motor 1.13.1 e plugin 1.13.7 — 30/11/2026 (1.13.6 empacotado antes do subcomando texto; substituído)
 - OCR local das páginas sem texto dos autos (C:\dev\central-analise-vigia\ocr_autos.py ocr, Tesseract por, 300 dpi), rodado sempre depois de hub_pje_autos_texto; idempotente; imagens só na pasta de trabalho do vigia (a rodada do P-20261130-009 tinha parado porque o OCR tentou gravar imagem fora da pasta permitida).
 - Leitura conferida da CDA (ocr_autos.py cda): cada linha (originário + juros + multa + IPCA = total), TOTAL e valor da certidão; aceita arredondamento de até 2 centavos; DIVERGE/ILEGIVEL = pendência. Cabeçalho lido para confirmar a ordem Juros → IPCA.
 - Rateio proporcional da correção original quando o título de quebra cobre só parte das anuidades da CDA (IPCA × principal_original ÷ soma dos originários), sempre sinalizado ao Procurador (decisões do titular, 30/11/2026).

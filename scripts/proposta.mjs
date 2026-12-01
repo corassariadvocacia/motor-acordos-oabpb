@@ -2,7 +2,7 @@
 // Toda execucao passa antes pela triagem dos autos do PJe (licao L-037): sem leitura do dia, nao ha minuta.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { proporAcordo, triarExecucoes, conferirCruzamento, conferirLocalizacao } from '../src/motor.mjs';
+import { proporAcordo, triarExecucoes, conferirCruzamento, conferirLocalizacao, conferirOcr } from '../src/motor.mjs';
 import { minutaDireta } from '../src/mensagens.mjs';
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const regras = JSON.parse(readFileSync(`${raiz}/regras.json`, 'utf8'));
@@ -12,7 +12,8 @@ export function gerar(caso) {
     blocos: ativas.map((e) => ({ processo: e.processo, exercicios: e.exercicios, origem: e.origem, bloqueio: e.bloqueio, discriminacao: e.discriminacao, proposta: proporAcordo(e.entrada, regras) })) });
   const cruz = conferirCruzamento(caso.cruzamento, caso.data, caso.execucoes);
   const loc = conferirLocalizacao(caso.cruzamento, caso.execucoes, caso.data, regras);
-  const pendencias = [...r.pendencias, ...cruz, ...loc, ...pendTriagem];
+  const ocr = conferirOcr(caso.execucoes, caso.data, regras); // OCR obrigatorio dos autos (titular, 30/11/2026)
+  const pendencias = [...r.pendencias, ...cruz, ...loc, ...pendTriagem, ...ocr];
   return { ...r, pendencias, pronta: pendencias.length === 0, excluidas, avisos };
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

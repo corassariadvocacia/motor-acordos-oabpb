@@ -45,7 +45,7 @@ Ferramentas: `hub_navegar` (com `nova_aba=true` a aba fica visível), `hub_abas`
 - Localizar execuções: Processo → Pesquisar → Processo (`/pje/Processo/ConsultaProcesso/listView.seam`). Pesquise pelo nome da parte (`#fPP\:j_id168\:nomeParte`) e pelo número (`#fPP\:numeroProcesso\:*`), com o botão `#fPP\:searchProcessos`, e leia as linhas da tabela. O perfil da OAB/PB só enxerga os processos em que ela é parte; o que a certidão de ocorrências apontar fora disso vai ao relatório como "sem acesso pelo perfil da OAB/PB".
 - Leitura dos autos: o MNI (`hub_pje_processo`, `hub_pje_autos_listar`, `hub_pje_autos_baixar`) segue como via de download, porque não dá ciência. Quando o MNI recusar ou não achar o processo, confirme na sessão autenticada antes de concluir.
 - Em todo caso: movimentos do dia e leitura dos autos (sentença, CDA, decisões sobre bloqueio, protocolos e respostas SISBAJUD, extratos, GRU de custas).
-- Autos volumosos ou sem camada de texto: extrair texto e mandar ao DeepSeek (`deepseek-flash`), OCR só nas páginas sem camada.
+- Páginas sem camada de texto: OCR automático no `hub_pje_autos_texto` (ponte 1.1.0, padrão desde 30/11/2026; Tesseract só nessas páginas, segunda leitura dos números, divergentes conferidos na imagem). Reserva: `ocr_autos.py ocr <pasta>` no PC. Autos volumosos (> 20 páginas ou 40 mil caracteres): a leitura do texto vai ao DeepSeek (`deepseek-flash`).
 - Bloqueio: registre período, protocolo, resposta e extrato. Sem extrato, não há valor bloqueado para o acordo.
 
 ## Drive (localização de execuções)

@@ -128,5 +128,11 @@
     "tolerancia_saldo_peticionado": 0.03,
     "exige_localizacao_de_execucoes": true,
     "exige_pagamentos_autos_na_quebra": true
+  },
+  "ocr": {
+    "status": "OWNER",
+    "evidencia": "Caso Leonardo (19355), 30/11/2026: docs 203837202 e 180242578 dos autos 0993702-23.2026.4.05.8201 so em imagem e sem OCR no atendimento. Titular, 30/11/2026: OCR padrao no plugin e em todo o pipeline, automatico na ponte, Tesseract com segunda leitura dos numeros, trava no motor",
+    "vigencia": "2026-11-30",
+    "exige_ocr": true
   }
 }

@@ -94,6 +94,7 @@ export function validarRegras(r) {
   // titular, 25/11/2026: custas e honorarios fora do parcelamento, em boleto ou link de cartao separado
   if (r.custas_honorarios && r.custas_honorarios.cobranca !== 'separada') e.push("regras.custas_honorarios.cobranca deve ser 'separada': custas e honorarios nao entram no parcelamento");
   if (r.conciliacao && (!dataValida(r.conciliacao.vigencia) || !frac(r.conciliacao.tolerancia_saldo_peticionado))) e.push('regras.conciliacao: vigencia AAAA-MM-DD e tolerancia_saldo_peticionado entre 0 e 1');
+  if (r.ocr && (!dataValida(r.ocr.vigencia) || typeof r.ocr.exige_ocr !== 'boolean')) e.push('regras.ocr: vigencia AAAA-MM-DD e exige_ocr booleano');
   if (r.correcao_monetaria?.dispensa !== false) e.push('regras.correcao_monetaria.dispensa deve ser false: a correcao nao e dispensada');
   return e;
 }
@@ -529,10 +530,31 @@ export function triarExecucoes(execucoes, dataCaso, regras = null) {
     }
     // L-094: titulo de reagrupamento (principal com encargos) sem o IPCA das anuidades originais nao tem base para o cartao
     const semCorrOrig = ((e.entrada && e.entrada.titulos) || []).filter((t) => t.principal_original !== undefined && t.principal_original < t.principal && t.correcao_original === undefined);
-    if (semCorrOrig.length) pendencias.push({ tipo: 'correcao_original_ausente', texto: `${rot}: ${semCorrOrig.map((t) => t.id).join(', ')} com encargos no principal e sem correcao_original — informe o IPCA das anuidades originais ate o reagrupamento (memorial da CDA ou SIGA; CDA so em imagem: py -I C:\\dev\\central-analise-vigia\\ocr_autos.py cda <pdf> --principal-original <centavos>); a correcao nunca e dispensada (L-094)` });
+    if (semCorrOrig.length) pendencias.push({ tipo: 'correcao_original_ausente', texto: `${rot}: ${semCorrOrig.map((t) => t.id).join(', ')} com encargos no principal e sem correcao_original — informe o IPCA das anuidades originais ate o reagrupamento (memorial da CDA ou SIGA; CDA so em imagem: py -I C:/dev/central-analise-vigia/ocr_autos.py cda <pdf> --principal-original <centavos>); a correcao nunca e dispensada (L-094)` });
     if (!((e.entrada && e.entrada.titulos) || []).length) { excluidas.push({ processo: e.processo, exercicios: e.exercicios, motivo: 'todos os titulos em aberto estao pagos conforme os autos' }); return; }
     ativas.push(e);
   });
   if (!ativas.length) throw new Error('nenhuma execucao em curso: nao ha proposta a fazer');
   return { ativas, excluidas, avisos, pendencias };
+}
+
+// OCR obrigatorio dos autos (titular, 30/11/2026: docs 203837202 e 180242578 do caso Leonardo 19355 ficaram sem leitura).
+// Toda execucao lida no PJe registra em pje.ocr o resumo do hub_pje_autos_texto (OCR automatico da ponte 1.1.0):
+// pagina sem camada de texto e sem OCR trava a minuta; numero com leituras divergentes (segunda leitura) so passa
+// depois de conferido na imagem e registrado em pje.ocr.conferidos_manualmente.
+export function conferirOcr(execucoes, dataCaso, regras) {
+  const cfg = regras && regras.ocr;
+  if (!cfg || !cfg.exige_ocr || !dataCaso || dataCaso < cfg.vigencia) return [];
+  const pend = []; const inteiro = (v) => Number.isInteger(v) && v >= 0;
+  for (const [i, e] of (execucoes || []).entries()) {
+    const rot = (e && e.processo) || `execucao ${i + 1}`;
+    const o = e && e.pje && e.pje.ocr;
+    if (!o) { pend.push({ tipo: 'ocr_ausente', texto: `${rot}: registre pje.ocr com o resumo do hub_pje_autos_texto (paginas_sem_texto, paginas_ocr, ocr_pendente, numeros_divergentes) — OCR e padrao em todo autos` }); continue; }
+    if (!inteiro(o.paginas_sem_texto) || !inteiro(o.paginas_ocr) || !inteiro(o.ocr_pendente) || !Array.isArray(o.numeros_divergentes)) { pend.push({ tipo: 'ocr_invalido', texto: `${rot}: pje.ocr exige paginas_sem_texto, paginas_ocr e ocr_pendente (inteiros) e numeros_divergentes (lista)` }); continue; }
+    if (o.ocr_pendente > 0 || o.paginas_ocr < o.paginas_sem_texto) pend.push({ tipo: 'ocr_pendente', texto: `${rot}: ${Math.max(o.ocr_pendente, o.paginas_sem_texto - o.paginas_ocr)} pagina(s) sem camada de texto e sem OCR — chame hub_pje_autos_texto de novo (continua de onde parou) ou rode ocr_autos.py ocr <pasta>` });
+    const conf = new Set((Array.isArray(o.conferidos_manualmente) ? o.conferidos_manualmente : []).filter((c) => c && c.lido !== undefined).map((c) => `${c.doc}|${c.pagina}|${c.numero}`));
+    const falta = o.numeros_divergentes.filter((d) => !conf.has(`${d.doc}|${d.pagina}|${d.numero}`));
+    if (falta.length) pend.push({ tipo: 'ocr_numero_nao_conferido', texto: `${rot}: ${falta.length} numero(s) lidos por OCR com leituras divergentes e nao conferidos na imagem: ${falta.slice(0, 6).map((d) => `doc ${d.doc} p. ${d.pagina} ${d.numero}`).join('; ')}${falta.length > 6 ? '; ...' : ''} — confira e registre em pje.ocr.conferidos_manualmente (doc, pagina, numero, lido)` });
+  }
+  return pend;
 }
