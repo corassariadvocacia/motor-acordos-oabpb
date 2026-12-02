@@ -1,5 +1,12 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## plugin 1.15.2 (motor 1.15.0), ponte jfpb_legado 1.0.0 e pr?-leitura 1.2.0 ? 02/12/2026: ponte para o PJe legado da JFPB
+- Pedido do titular: "crie uma ponte/acesso/api para a consulta p?blica https://pje.jfpb.jus.br/pje/ConsultaPublica/listView.seam", tudo pela ponte-oab.
+- A consulta p?blica (pje.jfpb.jus.br/pjeconsulta) exige CAPTCHA a cada pesquisa, n?o tem login e n?o pesquisa por CPF. O CAPTCHA ? sempre digitado pelo titular; nada o resolve ou contorna.
+- Desenho: uma pesquisa pelo CNPJ da OAB/PB (5.614 processos em 02/12/2026), com o CAPTCHA digitado pelo titular uma vez; a ponte l? as 375 p?ginas pelo controle deslizante da pr?pria tela (sem novo CAPTCHA), com checkpoint, e grava o ?ndice permanente `RELATORIO-EXECUCOES-ANUIDADES\JFPB-LEGADO-OAB.json`. Cada pedido consulta o ?ndice sem CAPTCHA.
+- `pje.jfpb.jus.br` entrou no escopo da ponte-oab (`registrar_instancia_oabpb.py` + `registrar_cli.py`); `edge_hub/jfpb_legado.py` (preparar / colher); ferramentas `hub_jfpb_legado_preparar` e `hub_jfpb_legado_colher` (valem depois de reiniciar o Claude Desktop); `jfpb_legado.py` (preparar, colher com retomada, buscar); `teste_jfpb_legado.py` (JFPB-LEGADO-OK).
+- Pr?-leitura 1.2.0 traz `jfpb_legado`; central-analise 1.4.0 (passo P5): achado no legado com a OAB/PB exequente = execu??o localizada, nunca "sem execu??o".
+
 ## plugin 1.15.1 (motor 1.15.0), ponte (leitores) 1.3.0 e vigia 1.1.0 ? 02/12/2026: apura??o "sem execu??o" mais segura
 - Origem: P-20261202-004 (inscri??o 8256) concluiu "sem execu??o" com a lista JFPB de 14/10 (s? PJe, ajuizadas de 2018 em diante; sem as remessas posteriores) e com um hor?rio intermedi?rio gravado sem ler o rel?gio.
 - Decis?es do titular (question?rio, 02/12/2026): Protheus, remessas e PJe por CPF antes de concluir; lista JFPB semanal s? com os novos; anuidades antigas ? PJe legado da JFPB (pje.jfpb.jus.br); vigia confere os hor?rios ao final.
