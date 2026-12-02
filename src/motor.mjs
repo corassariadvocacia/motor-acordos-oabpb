@@ -551,7 +551,10 @@ export function conferirOcr(execucoes, dataCaso, regras) {
     const o = e && e.pje && e.pje.ocr;
     if (!o) { pend.push({ tipo: 'ocr_ausente', texto: `${rot}: registre pje.ocr com o resumo do hub_pje_autos_texto (paginas_sem_texto, paginas_ocr, ocr_pendente, numeros_divergentes) — OCR e padrao em todo autos` }); continue; }
     if (!inteiro(o.paginas_sem_texto) || !inteiro(o.paginas_ocr) || !inteiro(o.ocr_pendente) || !Array.isArray(o.numeros_divergentes)) { pend.push({ tipo: 'ocr_invalido', texto: `${rot}: pje.ocr exige paginas_sem_texto, paginas_ocr e ocr_pendente (inteiros) e numeros_divergentes (lista)` }); continue; }
-    if (o.ocr_pendente > 0 || o.paginas_ocr < o.paginas_sem_texto) pend.push({ tipo: 'ocr_pendente', texto: `${rot}: ${Math.max(o.ocr_pendente, o.paginas_sem_texto - o.paginas_ocr)} pagina(s) sem camada de texto e sem OCR — chame hub_pje_autos_texto de novo (continua de onde parou) ou rode ocr_autos.py ocr <pasta>` });
+    // 1.15.0 (02/12/2026, titular): paginas-imagem de pecas acessorias ficam em ocr_adiado (escopo chave do hub) e nao travam
+    if (o.ocr_adiado !== undefined && !inteiro(o.ocr_adiado)) { pend.push({ tipo: 'ocr_invalido', texto: `${rot}: pje.ocr.ocr_adiado deve ser inteiro (ocr_adiado_total do hub_pje_autos_texto)` }); continue; }
+    const adiado = o.ocr_adiado || 0;
+    if (o.ocr_pendente > 0 || o.paginas_ocr + adiado < o.paginas_sem_texto) pend.push({ tipo: 'ocr_pendente', texto: `${rot}: ${Math.max(o.ocr_pendente, o.paginas_sem_texto - o.paginas_ocr - adiado)} pagina(s) sem camada de texto e sem OCR — chame hub_pje_autos_texto de novo (continua de onde parou) ou rode ocr_autos.py ocr <pasta>` });
     const conf = new Set((Array.isArray(o.conferidos_manualmente) ? o.conferidos_manualmente : []).filter((c) => c && c.lido !== undefined).map((c) => `${c.doc}|${c.pagina}|${c.numero}`));
     const falta = o.numeros_divergentes.filter((d) => !conf.has(`${d.doc}|${d.pagina}|${d.numero}`));
     if (falta.length) pend.push({ tipo: 'ocr_numero_nao_conferido', texto: `${rot}: ${falta.length} numero(s) lidos por OCR com leituras divergentes e nao conferidos na imagem: ${falta.slice(0, 6).map((d) => `doc ${d.doc} p. ${d.pagina} ${d.numero}`).join('; ')}${falta.length > 6 ? '; ...' : ''} — confira e registre em pje.ocr.conferidos_manualmente (doc, pagina, numero, lido)` });

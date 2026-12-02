@@ -47,3 +47,10 @@ test('ocr: numero divergente so passa conferido na imagem', () => {
 test('ocr: resumo malformado trava', () => {
   assert.deepEqual(tipos(conferirOcr(ex({ paginas_sem_texto: '5' }), '2026-11-30', regras)), ['ocr_invalido']);
 });
+
+test('ocr: paginas adiadas (escopo chave do hub, 02/12/2026) nao travam; pendente ainda trava', () => {
+  assert.deepEqual(conferirOcr(ex({ ...ok, paginas_ocr: 3, ocr_adiado: 2 }), '2026-11-30', regras), []);
+  assert.deepEqual(tipos(conferirOcr(ex({ ...ok, paginas_ocr: 2, ocr_adiado: 2 }), '2026-11-30', regras)), ['ocr_pendente']);
+  assert.deepEqual(tipos(conferirOcr(ex({ ...ok, paginas_ocr: 3, ocr_adiado: 2, ocr_pendente: 1 }), '2026-11-30', regras)), ['ocr_pendente']);
+  assert.deepEqual(tipos(conferirOcr(ex({ ...ok, ocr_adiado: -1 }), '2026-11-30', regras)), ['ocr_invalido']);
+});
