@@ -1,5 +1,15 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## plugin 1.15.1 (motor 1.15.0), ponte (leitores) 1.3.0 e vigia 1.1.0 ? 02/12/2026: apura??o "sem execu??o" mais segura
+- Origem: P-20261202-004 (inscri??o 8256) concluiu "sem execu??o" com a lista JFPB de 14/10 (s? PJe, ajuizadas de 2018 em diante; sem as remessas posteriores) e com um hor?rio intermedi?rio gravado sem ler o rel?gio.
+- Decis?es do titular (question?rio, 02/12/2026): Protheus, remessas e PJe por CPF antes de concluir; lista JFPB semanal s? com os novos; anuidades antigas ? PJe legado da JFPB (pje.jfpb.jus.br); vigia confere os hor?rios ao final.
+- `localizar_remessas.py` (pastas LISTA_EXECUCOES_TESOURARIA e listas de protocolo; nome e inscri??o) e `hub_pje_por_cpf` / `leitores.pje_por_cpf` (CPF lido do Cadastro dentro do leitor, nunca devolvido; s? processos com a OAB/PB exequente; demais s? contados). Pr?-leitura 1.1.0 traz `remessas_oab` e `pje_cpf`; execu??es achadas pelo CPF entram no pr?-download.
+- Controle positivo: inscri??o 4514 (10? remessa, autuada em 23/11/2026) achada pelo CPF e pelas remessas, ausente da lista de 14/10. Inscri??o 8256: nada nas remessas, no PJe pelo CPF (9 processos, nenhum da OAB/PB) e no Protheus.
+- PJe legado da JFPB: a consulta p?blica exige CAPTCHA ? o rob? n?o a faz; o passo P manda a confer?ncia ao Procurador quando h? anuidades anteriores a 2018 sem execu??o localizada.
+- `atualizar_lista_jfpb.py` + tarefa do Windows "OABPB Lista JFPB semanal" (domingo 02:17): acervo do Painel do Procurador, MNI s? dos novos, nova planilha datada; s? publica com cobertura ? 97% e sem encolher.
+- Cron?metro 1.1.0: hor?rios ISO gravados na planilha conferidos com o carimbo real (toler?ncia 2 min); diverg?ncia vai ao cruzamento ("Hor?rios gravados na planilha que n?o batem") e ao log. Replay do P-20261202-004 acusou 11:40:00 gravado ?s 11:33:50.
+- central-analise 1.3.0 (passo P).
+
 ## motor 1.15.0, plugin 1.15.0, ponte (pje_cache) 1.3.0 e vigia 1.0.9 — 02/12/2026: análise mais rápida
 - Origem: P-20261202-001 levou 27 min (PJe 745 s em 4 chamadas: 99 documentos de uma execução de 2019, 1 download a cada 3 s, OCR em todas as páginas-imagem; Gerador 568 s esperando em bloco paralelo com o PJe; 77 chamadas avulsas de Grep/Glob/PowerShell).
 - Decisões do titular (questionário, 02/12/2026): (1) ler recentes + peças-chave; (2) OCR só nas peças que importam; (3) o vigia adianta os autos.
