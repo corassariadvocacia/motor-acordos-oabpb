@@ -1,0 +1,210 @@
+{
+    "caso":  "P-TESTE-QUEBRA-RATEIO",
+    "data":  "2026-12-02",
+    "tratamento":  "Dra.",
+    "nome":  "Fulana Exemplo",
+    "saudacao":  "boa tarde.",
+    "nota":  "Pedido da estagiária (escopo executadas). Título em execução: parcela 11 (REN 000798768-11, venc. 10/10/2024) do parcelamento de 24x de 2023 (SIGA AEAP-2023 identidade 366) sobre as anuidades 2017 a 2021 da CDA 7/2022. Única parcela em aberto; as outras 23 constam baixadas no Protheus e pagas no SIGA (parcelas 1 a 9 vistas). principal_original e correcao_original por rateio proporcional da CDA (4.100,00 x 260,86 / 6.260,65 = 170,83; IPCA 879,42 x 170,83 / 4.100,00 = 36,64): o SIGA não traz o valor original por parcela. Saldo peticionado pela OAB/PB (R$ 260,86) é só o principal da parcela, sem encargos.",
+    "cruzamento":  {
+                       "varredura":  [
+                                         "protheus",
+                                         "siga",
+                                         "lista_jfpb",
+                                         "remessas_oab",
+                                         "pje_cpf",
+                                         "pje"
+                                     ],
+                       "execucoes_localizadas":  [
+                                                     {
+                                                         "processo":  "0929710-33.2022.4.05.8200",
+                                                         "fontes":  [
+                                                                        "lista JFPB 14/10/2026",
+                                                                        "PJe pelo CPF do advogado 02/12/2026",
+                                                                        "SIGA (execução 10069/2022, EXECUCAO_AJUIZADA)",
+                                                                        "pje"
+                                                                    ]
+                                                     }
+                                                 ],
+                       "siga":  {
+                                    "consultado_em":  "2026-12-02",
+                                    "gatilho":  "título de quebra de parcelamento (REN 000798768-11) e composição do parcelamento de 2023",
+                                    "resumo":  "Financeiro \u003e Anuidades: AEA 2017 a 2023 parceladas; parcelamento AEAP-2023 identidade 366 em 24 parcelas de R$ 260,86 (parcela 1 de R$ 260,87), parcelas 1 a 9 pagas; AEAP-2026 identidade 5020 (parcela 1, R$ 1.952,36, a receber); AEA 2024 e 2025 e ANU 2026 a receber; Renegociações e Títulos de Quebra de Acordo sem registros. O SIGA não traz valor original por parcela e não registra pagamentos desde set/2026."
+                                },
+                       "cadastro":  {
+                                        "consultado_em":  "2026-12-02",
+                                        "situacao":  "REGULAR",
+                                        "leitura":  "script",
+                                        "fonte":  "pré-leitura do vigia",
+                                        "avisos":  [
+
+                                                   ],
+                                        "tipos":  [
+                                                      "PARCELA UNICA ADVOGADO",
+                                                      "RENEGOCIACAO",
+                                                      "PARCELA UNICA ADVOGADO",
+                                                      "PARCELA UNICA ADVOGADO",
+                                                      "RENEGOCIACAO",
+                                                      "CARTEIRA ADVOGADO"
+                                                  ],
+                                        "resumo":  "Cadastro lido pelo leitor 1.3.0 (pré-leitura do vigia): situação REGULAR, financeira INADIMPLENTE; 6 títulos em aberto (UNI 2026, REN 2026-01, UNI 2025, UNI 2024, REN 2023-11, CARTEIRA 2012), soma R$ 5.869,97."
+                                    },
+                       "protheus":  {
+                                        "consultado_em":  "2026-12-02",
+                                        "cliente":  "125037",
+                                        "leitura":  "script",
+                                        "gatilho":  "título que não é anuidade (RENEGOCIACAO) e título de quebra",
+                                        "resumo":  "Protheus lido; confere com o Cadastro (saldo de títulos R$ 4.933,22 nos dois, sem os encargos). REN 000798768-11 (R$ 260,86, venc. 10/10/2024) em aberto; REN 000798758 a 000798781 do parcelamento de 2023, demais parcelas baixadas; REN 000991456-01 (negociação 2026, \u0027REF. A NEGATIVAÇÃO 2022 E 2023\u0027, R$ 1.952,36) em aberto; UNI 2024, 2025 e 2026 e TXA 000129214 (2012) em aberto; TXA 000798882 (R$ 280,52) baixado em 11/12/2023.",
+                                        "titulos":  [
+                                                        "REN-000798768-11",
+                                                        "REN-000991456-01",
+                                                        "UNI-000813599",
+                                                        "UNI-000887061",
+                                                        "UNI-000942006",
+                                                        "TXA-000129214"
+                                                    ]
+                                    },
+                       "gerador":  {
+                                       "consultado_em":  "2026-12-02",
+                                       "acordos_vigentes":  [
+
+                                                            ],
+                                       "resumo":  "Base Acordos OAB/PB: nenhum acordo para a inscrição 17353, para o nome nem para o processo 0929710-33.2022.4.05.8200; sem pasta do advogado em ACORDOS 2026."
+                                   },
+                       "pje":  {
+                                   "consultado_em":  "2026-12-02",
+                                   "escopo":  "chave",
+                                   "fora_do_escopo_total":  15,
+                                   "resumo":  "0929710-33.2022.4.05.8200 (10ª Vara Federal PB) EM_CURSO: parcelamento de 2023 com suspensão (art. 922); petição de retomada de 09/07/2026 (parcela de 10/10/2024); decisão de 09/07/2026 manda bloquear via SISBAJUD; certidão de 28/10/2026: teimosinha de 03/11 a 02/12/2026, sem extrato nos autos."
+                               },
+                       "envio":  {
+                                     "conferido_em":  "2026-12-02",
+                                     "resumo":  "Não há conversa a conferir nesta variante.",
+                                     "divergencia":  null
+                                 }
+                   },
+    "execucoes":  [
+                      {
+                          "processo":  "0929710-33.2022.4.05.8200",
+                          "exercicios":  "2017 a 2021",
+                          "origem":  "Parcela 11 do parcelamento de 2023 (vencida em 10/10/2024), não paga",
+                          "bloqueio":  {
+                                           "inicio":  "2026-11-03",
+                                           "fim":  "2026-12-02",
+                                           "extrato":  false
+                                       },
+                          "entrada":  {
+                                          "data":  "2026-12-02",
+                                          "custas_pagas":  3218,
+                                          "custas_ressarcidas":  {
+                                                                     "titulo":  "TXA-000798882",
+                                                                     "data":  "2023-12-11",
+                                                                     "valor":  3218
+                                                                 },
+                                          "titulos":  [
+                                                          {
+                                                              "id":  "REN-000798768-11",
+                                                              "descricao":  "parcela 11 do parcelamento de 2023 sobre as anuidades de 2017 a 2021",
+                                                              "principal":  26086,
+                                                              "juros":  6808,
+                                                              "multa":  521,
+                                                              "correcao":  2605,
+                                                              "principal_original":  17083,
+                                                              "correcao_original":  3664,
+                                                              "quebra":  true,
+                                                              "em_execucao":  true,
+                                                              "vencimento":  "2024-10-10"
+                                                          }
+                                                      ]
+                                      },
+                          "pje":  {
+                                      "consultado_em":  "2026-12-02",
+                                      "situacao":  "EM_CURSO",
+                                      "vara":  "10a Vara Federal PB",
+                                      "ajuizada":  "2022-12-24",
+                                      "documentos_lidos":  [
+                                                               "92156970 autuação",
+                                                               "92158838 petição inicial",
+                                                               "92157862 CDA 7/2022 e GRU",
+                                                               "92157914 decisão de 01/09/2023",
+                                                               "92157319 despacho de 13/10/2023 (audiência de conciliação)",
+                                                               "92157320 comprovante de intimação por WhatsApp de 14/11/2023",
+                                                               "92157274 certidão de juntada do termo de audiência (parcelamento) de 10/12/2023",
+                                                               "92158010 despacho de 12/12/2023 (suspensão art. 922)",
+                                                               "124802403 decisão de 22/10/2025",
+                                                               "168382062 ato ordinatório de 18/06/2026",
+                                                               "168382919 certidão de intimação de 18/06/2026",
+                                                               "172313705 petição da OAB/PB de 09/07/2026 (descumprimento)",
+                                                               "172404888 decisão de 09/07/2026 (SISBAJUD)",
+                                                               "197977620 certidão SISBAJUD de 28/10/2026"
+                                                           ],
+                                      "pagamentos_autos":  [
+
+                                                           ],
+                                      "saldo_peticionado":  {
+                                                                "doc":  "172313705",
+                                                                "data":  "2026-07-09",
+                                                                "valor":  26086
+                                                            },
+                                      "ocr":  {
+                                                  "paginas_sem_texto":  4,
+                                                  "paginas_ocr":  4,
+                                                  "ocr_pendente":  0,
+                                                  "ocr_adiado":  0,
+                                                  "numeros_divergentes":  [
+                                                                              {
+                                                                                  "doc":  "92157320",
+                                                                                  "pagina":  2,
+                                                                                  "numero":  "valor:15,11"
+                                                                              },
+                                                                              {
+                                                                                  "doc":  "92157320",
+                                                                                  "pagina":  2,
+                                                                                  "numero":  "valor:159,11"
+                                                                              }
+                                                                          ],
+                                                  "conferidos_manualmente":  [
+                                                                                 {
+                                                                                     "doc":  "92157320",
+                                                                                     "pagina":  2,
+                                                                                     "numero":  "valor:15,11",
+                                                                                     "lido":  "19:41 (horário de mensagem do chat; não é valor)"
+                                                                                 },
+                                                                                 {
+                                                                                     "doc":  "92157320",
+                                                                                     "pagina":  2,
+                                                                                     "numero":  "valor:159,11",
+                                                                                     "lido":  "19:41 (horário de mensagem do chat; não é valor)"
+                                                                                 }
+                                                                             ]
+                                              }
+                                  }
+                      }
+                  ],
+    "fora_da_proposta":  [
+                             {
+                                 "titulo":  "UNI 000942006",
+                                 "o_que":  "anuidade 2026",
+                                 "motivo":  "fora de execucao"
+                             },
+                             {
+                                 "titulo":  "UNI 000887061",
+                                 "o_que":  "anuidade 2025",
+                                 "motivo":  "fora de execucao"
+                             },
+                             {
+                                 "titulo":  "UNI 000813599",
+                                 "o_que":  "anuidade 2024",
+                                 "motivo":  "fora de execucao"
+                             },
+                             {
+                                 "titulo":  "REN 000991456-01",
+                                 "o_que":  "negociação de 2026 (anuidades 2022 e 2023)",
+                                 "motivo":  "fora de execucao"
+                             },
+                             {
+                                 "titulo":  "TXA 000129214",
+                                 "o_que":  "taxa de 2012 (carteira)",
+                                 "motivo":  "fora de execucao"
+                             }
+                         ]
+}

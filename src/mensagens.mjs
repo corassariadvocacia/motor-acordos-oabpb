@@ -223,6 +223,10 @@ export function minutaDireta({ tratamento, nome, saudacao, consultadoEm, blocos 
       l.push(s.principal_original < s.principal
         ? `Composição do total: ${emReais(s.principal_original)} de valor original das anuidades + ${emReais(g.atualizado - s.principal_original)} de juros, multa e correção.`
         : `Composição do total: ${emReais(s.principal)} de valor principal + ${emReais(s.juros)} de juros + ${emReais(s.multa)} de multa + ${emReais(s.correcao)} de correção.`);
+    } else if (s.principal_original < s.principal) {
+      // 1.16.0 (titular, 03/12/2026, P-20261202-008): titulo de quebra traz no principal os encargos do acordo anterior;
+      // chamar o principal de "anuidades" fazia o acordo parecer desconto no valor das anuidades
+      l.push(`${emReais(s.principal_original)} de valor original das anuidades + ${emReais(g.atualizado - s.principal_original)} de juros, multa e correção (inclusive os já somados na parcela do acordo anterior).`);
     } else {
       l.push(`${emReais(s.principal)} de anuidades + ${emReais(s.juros)} de juros + ${emReais(s.multa)} de multa + ${emReais(s.correcao)} de correção.`);
     }
@@ -257,10 +261,13 @@ export function minutaDireta({ tratamento, nome, saudacao, consultadoEm, blocos 
       ...(melhorBoleto === null ? [] : [`${semCorr}: ${emReais(melhorBoleto - tot(c))} a menos que no boleto parcelado.`]),
       'Confirmado o pagamento, requeremos ao Juízo a extinção da execução e a interrupção das ordens de bloqueio.');
     l.push('', '*Opção 2 — Boleto*');
-    for (const o of [...boletos].sort((x, y) => x.max_parcelas - y.max_parcelas)) {
+    // 1.16.0 (P-20261202-008): subtitulo por boleto; dois "Total para quitar" seguidos confundiam a vista e parcelado
+    [...boletos].sort((x, y) => x.max_parcelas - y.max_parcelas).forEach((o, k) => {
       const quando = o.max_parcelas === 1 ? 'à vista, em boleto único (com opção de PIX), no mesmo valor do cartão' : `em até ${o.max_parcelas}x`;
-      l.push(`Total para quitar: *${emReais(tot(o))}*`, anuidades(o, quando), apartado(o, 'boleto separado'));
-    }
+      const sub = o.max_parcelas === 1 ? 'À vista (boleto único ou PIX):' : `Parcelado em até ${o.max_parcelas}x:`;
+      if (k > 0) l.push('');
+      l.push(sub, `Total para quitar: *${emReais(tot(o))}*`, anuidades(o, quando), apartado(o, 'boleto separado'));
+    });
     l.push('À vista: requeremos a extinção da execução após a compensação. Parcelado: requeremos a suspensão da execução até a última parcela e, quitada, a extinção.');
     const obs = [];
     if (ch.custas_ressarcidas) obs.push(`• As custas da execução já foram ressarcidas à OAB/PB em ${dataBR(ch.custas_ressarcidas.data)}, no acordo anterior, e não serão cobradas de novo.`);

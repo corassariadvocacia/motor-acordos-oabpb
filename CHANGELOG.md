@@ -1,5 +1,27 @@
 # Motor de atendimento de acordos de anuidades via WhatsApp — Jurídico da OAB/PB
 
+## plugin 1.15.3 (motor 1.16.0) — 03/12/2026: quebra com encargos no principal (P-20261202-008)
+- Pedido do titular: "Avalie se a proposta pode ser menor que a dívida sem juros, multa e correção". Resposta: não fica. O acordo de R$ 202,18 = valor original das anuidades (R$ 170,83, por rateio da CDA) + 50% da correção (R$ 36,64 da CDA + R$ 26,05 de hoje). Fica abaixo só do valor nominal da parcela (R$ 260,86), que já trazia juros e multa do parcelamento de 2023.
+- Decisões do titular (questionário, 03/12/2026):
+  - manter a regra atual (piso = valor original das anuidades);
+  - aplicar as quatro correções abaixo;
+  - no caso concreto, corrigir a planilha e redigir a nota de baixa ao Financeiro, sem enviar.
+- Motor:
+  - `totalComDesconto` ganhou trava explícita do piso: nenhum total abaixo do valor original das anuidades (ou do principal, sem reagrupamento).
+  - Alerta novo `baixa_com_desconto` (títulos, opção, desconto), para a baixa no Protheus com desconto e a petição pela extinção por cumprimento do acordo, não pelo saldo pedido nos autos.
+- Minuta:
+  - Título de quebra com encargos no principal mostra "R$ X de valor original das anuidades + R$ Y de juros, multa e correção (inclusive os já somados na parcela do acordo anterior)". Antes dizia "R$ 260,86 de anuidades", o que fazia o acordo parecer desconto no principal.
+  - A Opção 2 ganhou subtítulos ("À vista (boleto único ou PIX):" e "Parcelado em até Nx:").
+- opcoes.mjs:
+  - Custas já ressarcidas não entram mais em `custas`/`total_com_taxas`. Antes, o aceite do P-008 saiu com R$ 254,58 contra R$ 222,40 da minuta; o termo ACO-00206 já estava certo.
+  - O ano do acordo/parcelamento e as datas de vencimento não viram exercício.
+  - Cada opção traz `baixa_com_desconto`.
+- Testes:
+  - `test/quebra-rateio.test.mjs` (6 testes, fixture pseudonimizada do P-008). TESTES-OK pass=76.
+  - Referências C-90007 L095 atualizadas só com os subtítulos.
+  - `verificar ouro` e `verificar ditcoz` já falhavam antes desta versão (conferido com a cópia anterior); seguem pendentes.
+- central-analise: passo F leva o alerta `baixa_com_desconto` a decisoes_procurador.
+
 ## plugin 1.15.2 (motor 1.15.0), ponte jfpb_legado 1.0.0 e pr?-leitura 1.2.0 ? 02/12/2026: ponte para o PJe legado da JFPB
 - Pedido do titular: "crie uma ponte/acesso/api para a consulta p?blica https://pje.jfpb.jus.br/pje/ConsultaPublica/listView.seam", tudo pela ponte-oab.
 - A consulta p?blica (pje.jfpb.jus.br/pjeconsulta) exige CAPTCHA a cada pesquisa, n?o tem login e n?o pesquisa por CPF. O CAPTCHA ? sempre digitado pelo titular; nada o resolve ou contorna.

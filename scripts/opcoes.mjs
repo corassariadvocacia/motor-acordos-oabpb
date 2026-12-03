@@ -17,7 +17,11 @@ const ROTULO_MEIO = { cartao: 'Cartão de crédito', boleto: 'Boleto' };
 // trouxer o ano, pela faixa de exercicios da execucao ("2019 a 2025" ou "2019, 2021").
 export function anosDoTexto(texto) {
   const anos = new Set();
-  const s = String(texto || '');
+  // 1.16.0 (P-20261202-008): o ano do acordo/parcelamento e datas de vencimento nao sao exercicios negociados
+  const s = String(texto || '')
+    .replace(/\b(?:parcelamento|acordo|renegocia\w*|negocia\w*|reagrupamento)\s+de\s+(?:19|20)\d{2}\b/gi, ' ')
+    .replace(/\b\d{1,2}\/\d{1,2}\/(?:19|20)\d{2}\b/g, ' ')
+    .replace(/\b(?:19|20)\d{2}-\d{2}-\d{2}\b/g, ' ');
   for (const f of s.matchAll(/\b((?:19|20)\d{2})\s*(?:a|-|–|até)\s*((?:19|20)\d{2})\b/g)) {
     for (let a = Number(f[1]); a <= Number(f[2]); a++) anos.add(a);
   }
@@ -54,7 +58,9 @@ export function montarOpcoes(caso) {
   }
   const blocos = ativas.map((e, indice) => {
     const p = proporAcordo(e.entrada, regras);
-    const custas = Number(e.entrada && e.entrada.custas_pagas) || 0;
+    // 1.16.0 (P-20261202-008): custas ja ressarcidas nao entram no aceite (antes: aceite de R$ 254,58 contra R$ 222,40 da minuta)
+    const custas = Number(p.custas_honorarios && p.custas_honorarios.custas) || 0;
+    const baixas = (p.alertas || []).filter((a) => a.tipo === 'baixa_com_desconto');
     const opcoes = [];
     for (const g of p.grupos || []) {
       for (const o of g.opcoes || []) {
@@ -73,7 +79,8 @@ export function montarOpcoes(caso) {
           total_com_taxas: o.total + o.honorarios + custas,
           condicao: o.condicao || null,
           anos: anosDe(g.itens, e.exercicios),
-          titulos: g.titulos
+          titulos: g.titulos,
+          baixa_com_desconto: (baixas.find((a) => a.opcao === o.id) || {}).desconto || null
         });
       }
     }

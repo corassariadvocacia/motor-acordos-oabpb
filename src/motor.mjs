@@ -137,10 +137,13 @@ export const totalComDesconto = (s, desconto, descontoCorrecao = 0) => {
   const restante = 1000 - Math.round(desconto * 1000);
   const restCorr = 1000 - Math.round(descontoCorrecao * 1000);
   if (restCorr !== 1000 && restante !== 0) throw new Error('desconto na correcao so com 100% de desconto em juros e multa (L-095)');
-  if (restante === 0 && s.principal_original !== undefined && s.principal_original < s.principal) {
-    return s.principal_original + Math.round(((s.correcao_original ?? 0) + s.correcao) * restCorr / 1000);
-  }
-  return s.principal + Math.round((s.correcao * restCorr) / 1000) + Math.round(((s.juros + s.multa) * restante) / 1000);
+  const total = (restante === 0 && s.principal_original !== undefined && s.principal_original < s.principal)
+    ? s.principal_original + Math.round(((s.correcao_original ?? 0) + s.correcao) * restCorr / 1000)
+    : s.principal + Math.round((s.correcao * restCorr) / 1000) + Math.round(((s.juros + s.multa) * restante) / 1000);
+  // 1.16.0 (titular, 03/12/2026, P-20261202-008): o piso e o valor original das anuidades; nunca se perdoa principal
+  const piso = (s.principal_original !== undefined && s.principal_original < s.principal) ? s.principal_original : s.principal;
+  if (total < piso) throw new Error(`acordo abaixo do valor original das anuidades (${total} < ${piso}): o desconto alcanca so juros, multa e parte da correcao`);
+  return total;
 };
 
 function opcoesRefis(s, regras) {
@@ -227,6 +230,18 @@ export function proporAcordo(entrada, regras) {
   }
   if (comQuebra.length && semQuebra.length) {
     alertas.push({ tipo: 'regimes_distintos', texto: 'ha parcelas de quebra: REFIS so para os demais titulos' });
+  }
+  // 1.16.0 (titular, 03/12/2026, P-20261202-008): titulo de quebra com encargos no principal -> o acordo fica abaixo do
+  // valor nominal do titulo (e do saldo pedido nos autos); a baixa e feita com desconto e a peticao fala em acordo cumprido.
+  for (const g of grupos) {
+    const s = g.soma;
+    if (!(s.principal_original < s.principal)) continue;
+    for (const o of g.opcoes) {
+      if (o.total >= s.principal) continue;
+      alertas.push({ tipo: 'baixa_com_desconto', titulos: g.titulos, opcao: o.id, valor_titulos: s.principal, valor_acordo: o.total,
+        desconto: s.principal - o.total,
+        texto: `${o.id}: pago o acordo (${emReais(o.total)}), dar baixa em ${g.titulos.join(', ')} (principal ${emReais(s.principal)}) com desconto de ${emReais(s.principal - o.total)}; a peticao pede a extincao pelo cumprimento do acordo, nao pelo pagamento do saldo pedido nos autos` });
+    }
   }
   for (const g of grupos) for (const o of g.opcoes) {
     if (o.depende_de_autorizacao) { alertas.push({ tipo: 'autorizacao', texto: `${o.id}: retirar juros e multa depende de autorizacao` }); }
